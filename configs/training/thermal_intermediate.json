@@ -1,0 +1,13 @@
+{
+  "epochs": 40,
+  "batch_size": 16,
+  "base_channels": 16,
+  "lr": 0.0002,
+  "weight_decay": 0.00001,
+  "lambda_l1": 80.0,
+  "lambda_grad": 8.0,
+  "lambda_adv": 0.35,
+  "num_workers": 0,
+  "seed": 11,
+  "max_frames": 1800
+}

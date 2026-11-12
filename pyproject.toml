@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "renoir-workflows"
+version = "0.1.0"
+description = "Code-only RENOIR workflows for interface and thermal-field prediction"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.23", "scipy>=1.9", "pandas>=1.5", "matplotlib>=3.6",
+  "Pillow>=9", "torch>=2.0", "torchvision>=0.15", "scikit-image>=0.19",
+  "PyYAML>=6", "h5py>=3.8", "imageio>=2.25", "tqdm>=4.64", "rich>=13",
+  "opencv-python-headless>=4.5"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+renoir-pipeline = "renoir_pipeline.__main__:main"
+renoir-analysis = "analysis.__main__:main"
+
+[tool.setuptools]
+py-modules = ["defense_paths"]
+package-dir = {"" = "src", "analysis" = "analysis"}
+
+[tool.setuptools.packages.find]
+where = ["src", "."]
+include = ["renoir", "renoir.*", "renoir_pipeline*", "renoir_studies*", "analysis", "analysis.*"]
+exclude = ["**.__pycache__*"]
+
+[tool.setuptools.package-data]
+analysis = ["_legacy_modules.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
